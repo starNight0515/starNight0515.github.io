@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xayriniso Nazirjonova — Cybersecurity & Software Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0B1120;
+    --navy-2:  #111827;
+    --navy-3:  #1A2847;
+    --teal:    #00D4C8;
+    --teal-dim:#00897B;
+    --slate:   #8B9BB4;
+    --offwhite:#F0F4FF;
+    --white:   #ffffff;
+    --border:  rgba(0,212,200,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--offwhite);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--teal); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--slate); text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 4rem; align-items: center;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; color: var(--teal);
+    letter-spacing: 0.12em; margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 1px; background: var(--teal);
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .name-teal { color: var(--teal); }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; color: var(--slate);
+    font-weight: 400; margin-bottom: 1.6rem;
+    letter-spacing: 0.01em;
+  }
+  .hero-bio {
+    font-size: 0.97rem; color: var(--slate);
+    max-width: 520px; line-height: 1.75;
+    margin-bottom: 2.4rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.75rem 1.8rem; border-radius: 4px;
+    text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--navy);
+  }
+  .btn-primary:hover { background: #00b8ae; }
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    border: 1.5px solid var(--teal);
+  }
+  .btn-outline:hover { background: rgba(0,212,200,0.08); }
+
+  /* Terminal card */
+  .terminal-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+  }
+  .terminal-bar {
+    background: #1c2537;
+    padding: 0.65rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FFBD2E; }
+  .dot-g { background: #28CA41; }
+  .terminal-title {
+    margin-left: auto; font-size: 0.7rem; color: var(--slate);
+  }
+  .terminal-body { padding: 1.4rem 1.4rem 1.8rem; line-height: 2; }
+  .t-comment { color: #4A5568; }
+  .t-prompt { color: var(--teal); }
+  .t-key { color: #7EC8E3; }
+  .t-val { color: #C9D1D9; }
+  .t-str { color: #A8D8A8; }
+  .t-cursor {
+    display: inline-block; width: 8px; height: 1em;
+    background: var(--teal); vertical-align: text-bottom;
+    animation: blink 1.1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── BG GLOW ── */
+  .bg-glow {
+    position: absolute; pointer-events: none;
+    border-radius: 50%; filter: blur(110px); opacity: 0.12;
+  }
+  .glow-1 { width:500px;height:500px;background:var(--teal);top:-100px;right:-100px; }
+  .glow-2 { width:300px;height:300px;background:#3B82F6;bottom:0;left:0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5.5rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--teal);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1 1 auto; max-width: 60px;
+    height: 1px; background: var(--teal); opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 3rem; color: var(--white);
+  }
+
+  /* ── EDUCATION TIMELINE ── */
+  #education { background: var(--navy-2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 2.8rem; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute; left: -2rem; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--teal);
+    transform: translateX(-4px);
+    box-shadow: 0 0 12px rgba(0,212,200,0.5);
+  }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--teal);
+    letter-spacing: 0.08em; margin-bottom: 0.35rem;
+  }
+  .tl-degree {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.15rem;
+  }
+  .tl-institution {
+    font-size: 0.85rem; color: var(--teal-dim);
+    margin-bottom: 0.6rem; font-weight: 500;
+  }
+  .tl-desc {
+    font-size: 0.88rem; color: var(--slate);
+    line-height: 1.7; max-width: 640px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover {
+    border-color: rgba(0,212,200,0.45);
+    transform: translateY(-3px);
+  }
+  .skill-card-icon {
+    font-size: 1.4rem; margin-bottom: 0.8rem;
+  }
+  .skill-card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--teal); letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 0.7rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--slate);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(139,155,180,0.2);
+    padding: 0.25rem 0.6rem; border-radius: 3px;
+  }
+
+  /* ── SOFT SKILLS ── */
+  .soft-grid {
+    display: flex; flex-wrap: wrap; gap: 0.8rem;
+    margin-top: 1.5rem;
+  }
+  .soft-pill {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--offwhite);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1.1rem; border-radius: 99px;
+    background: rgba(0,212,200,0.05);
+  }
+
+  /* ── VOLUNTEERING ── */
+  #volunteering { background: var(--navy-2); }
+  .vol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .vol-card {
+    background: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.4rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .vol-card:hover {
+    border-color: rgba(0,212,200,0.4);
+    transform: translateY(-3px);
+  }
+  .vol-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--teal);
+    letter-spacing: 0.06em; margin-bottom: 0.5rem;
+  }
+  .vol-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .vol-desc {
+    font-size: 0.83rem; color: var(--slate); line-height: 1.65;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+  }
+  .contact-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3.5rem 2rem;
+    max-width: 600px; margin: 0 auto;
+  }
+  .contact-card p {
+    color: var(--slate); font-size: 0.95rem;
+    margin-bottom: 2rem; line-height: 1.75;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+  .contact-link {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; color: var(--teal);
+    border: 1.5px solid var(--border);
+    padding: 0.65rem 1.4rem; border-radius: 6px;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s; letter-spacing: 0.03em;
+  }
+  .contact-link:hover {
+    background: rgba(0,212,200,0.08);
+    border-color: var(--teal);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: #374151;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 840px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .terminal-card { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t-cursor { animation: none; opacity: 1; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">XN</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#volunteering">Volunteering</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="about">
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Based in Tashkent, Uzbekistan</div>
+      <h1>Hi, I'm<br><span class="name-teal">Xayriniso</span><br>Nazirjonova</h1>
+      <p class="hero-title">Cybersecurity Student &amp; Software Developer</p>
+      <p class="hero-bio">
+        Motivated cybersecurity student with a strong foundation in software development and
+        problem-solving. Experienced in C++, Python, PHP, Swift, and web technologies, with
+        practical knowledge of Linux and secure coding principles. Passionate about building
+        secure and efficient digital solutions.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get in touch</a>
+        <a href="#education" class="btn btn-outline">View my journey</a>
+      </div>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">xayriniso@newuu ~ </span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-comment"># whoami</div>
+        <div>
+          <span class="t-prompt">→ </span>
+          <span class="t-key">name</span>: <span class="t-str">"Xayriniso Nazirjonova"</span>
+        </div>
+        <div>
+          <span class="t-prompt">→ </span>
+          <span class="t-key">role</span>: <span class="t-str">"Cybersecurity Student"</span>
+        </div>
+        <div>
+          <span class="t-prompt">→ </span>
+          <span class="t-key">university</span>: <span class="t-str">"New Uzbekistan University"</span>
+        </div>
+        <br>
+        <div class="t-comment"># skills --list</div>
+        <div><span class="t-prompt">→ </span><span class="t-val">C++, C, Python, PHP, Swift</span></div>
+        <div><span class="t-prompt">→ </span><span class="t-val">React, HTML, CSS, JavaScript</span></div>
+        <div><span class="t-prompt">→ </span><span class="t-val">Linux, Git, Cryptography</span></div>
+        <br>
+        <div class="t-comment"># status</div>
+        <div>
+          <span class="t-prompt">→ </span>
+          <span class="t-val">open to internships &amp; opportunities</span>
+        </div>
+        <div>
+          <span class="t-prompt">$&nbsp;</span><span class="t-cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education &amp; Training</div>
+    <h2 class="section-title">Academic Journey</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Aug 2024 – Present</div>
+        <div class="tl-degree">Bachelor's Degree in Cybersecurity</div>
+        <div class="tl-institution">New Uzbekistan University, Tashkent</div>
+        <div class="tl-desc">Algorithms &amp; Data Structures, OOP in C++, Web Programming, Discrete Mathematics, Linear Algebra, Probability &amp; Statistics, Computer Architecture, Digital Logic Design, and Introduction to Cryptography.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Mar 2025 – Present</div>
+        <div class="tl-degree">School 21 — Peer-Based Project Programming</div>
+        <div class="tl-institution">School 21, Tashkent</div>
+        <div class="tl-desc">Practical programming in C, Linux system usage, algorithm implementation, debugging, and collaborative project-based learning. Developed problem-solving and teamwork skills through hands-on coding projects.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Apr 2025 – Jul 2025</div>
+        <div class="tl-degree">App Development with Swift — Certificate of Achievement</div>
+        <div class="tl-institution">Apple Authorized Training / Women in Tech Uzbekistan</div>
+        <div class="tl-desc">iOS app development using Swift: UI design, application lifecycle, and practical mobile development skills.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Jan 2023 – Feb 2025</div>
+        <div class="tl-degree">Frontend Developer Certificate / Basic Backend</div>
+        <div class="tl-institution">Meta IT School</div>
+        <div class="tl-desc">HTML, CSS, JavaScript, React, PHP, responsive design, client-server interactions, and foundational full-stack development knowledge.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Nov 2021 – Jun 2024</div>
+        <div class="tl-degree">Secondary Education Diploma</div>
+        <div class="tl-institution">Andijan Presidential School, Andijan</div>
+        <div class="tl-desc">Mathematics, Physics, Computer Science, and English. Built strong analytical thinking, logical reasoning, and foundational programming skills.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Technical Skills</div>
+    <h2 class="section-title">What I Work With</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon">⌨️</div>
+        <div class="skill-card-title">Programming Languages</div>
+        <div class="skill-tags">
+          <span class="tag">C++</span>
+          <span class="tag">C</span>
+          <span class="tag">Python</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Swift</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🌐</div>
+        <div class="skill-card-title">Web Development</div>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🛡️</div>
+        <div class="skill-card-title">Cybersecurity</div>
+        <div class="skill-tags">
+          <span class="tag">Cryptography</span>
+          <span class="tag">Secure Coding</span>
+          <span class="tag">System Architecture</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🖥️</div>
+        <div class="skill-card-title">Systems &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Windows</span>
+          <span class="tag">CLI</span>
+          <span class="tag">Git / GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Xcode</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Backend &amp; Databases</div>
+        <div class="skill-tags">
+          <span class="tag">Relational DBs</span>
+          <span class="tag">Client-Server</span>
+          <span class="tag">REST Basics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📱</div>
+        <div class="skill-card-title">Mobile</div>
+        <div class="skill-tags">
+          <span class="tag">iOS (Swift)</span>
+          <span class="tag">UI Design</span>
+          <span class="tag">App Lifecycle</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem;">
+      <div class="section-label">Soft Skills</div>
+      <div class="soft-grid">
+        <span class="soft-pill">Teamwork &amp; Collaboration</span>
+        <span class="soft-pill">Adaptability &amp; Self-Learning</span>
+        <span class="soft-pill">Communication &amp; Presentation</span>
+        <span class="soft-pill">Algorithms &amp; Data Structures</span>
+        <span class="soft-pill">Time Management</span>
+        <span class="soft-pill">Attention to Detail</span>
+        <span class="soft-pill">Critical Thinking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEERING -->
+<section id="volunteering">
+  <div class="section-inner">
+    <div class="section-label">Community &amp; Leadership</div>
+    <h2 class="section-title">Volunteering</h2>
+    <div class="vol-grid">
+
+      <div class="vol-card">
+        <div class="vol-date">Jan 2025 – Present</div>
+        <div class="vol-role">IT Community Uzbekistan</div>
+        <div class="vol-desc">Active volunteer contributing to Uzbekistan's growing tech community.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">Jan 2025 – Present</div>
+        <div class="vol-role">IFRC Volunteer</div>
+        <div class="vol-desc">Delivered first aid training workshops to school teachers, providing practical skills for emergency response. Supported lesson planning and hands-on practice.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">Jan 2026 – Mar 2026</div>
+        <div class="vol-role">Nationwide Research Volunteer</div>
+        <div class="vol-desc">Collected surveys from university, school, and education center students about their perspectives on the education system in Uzbekistan.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">Mar 2026 – Present</div>
+        <div class="vol-role">University Tour Guide — Open Doors Day</div>
+        <div class="vol-desc">Representing New Uzbekistan University, guiding prospective students through campus and programmes.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">Mar 2026 – Present</div>
+        <div class="vol-role">Volunteer — Connect Challenge</div>
+        <div class="vol-desc">Contributing to the Connect Challenge initiative across Uzbekistan.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">Mar 2026 – Present</div>
+        <div class="vol-role">Education Ministry Student Council &amp; PR Manager, Meros Community Party</div>
+        <div class="vol-desc">Member of the student council's education ministry and PR manager for the Meros community party at New Uzbekistan University.</div>
+      </div>
+
+      <div class="vol-card">
+        <div class="vol-date">May 2026</div>
+        <div class="vol-role">PIE HKUST(GZ) 2026</div>
+        <div class="vol-desc">Accompanied students throughout the international program at New Uzbekistan University and collaborated on joint projects.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" style="justify-content:center;">Contact</div>
+    <h2 class="section-title" style="text-align:center;">Let's Connect</h2>
+    <div class="contact-card">
+      <p>
+        I'm actively looking for internship opportunities and collaborations in cybersecurity
+        and software development. If you have an exciting project or role, I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:x.nazirjonova@newuu.uz" class="contact-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Email Me
+        </a>
+        <a href="tel:+998993130548" class="contact-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.29h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.93 15z"/></svg>
+          +998 99 313 05 48
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Xayriniso Nazirjonova &nbsp;·&nbsp; Built with care</span>
+</footer>
+
+</body>
+</html>
